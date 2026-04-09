@@ -1,14 +1,29 @@
 /* ============================================================
-   IIMBx Wireframe — script.js
-   Handles: Navbar, Scroll Reveal, Stats Counter,
-            Carousel, Filter, Particles, Modals
+   IIMBx Wireframe — script.js (Grand Enhancement Edition v3.0)
+   Handles: Navbar, Scroll Reveal, Stats Counter, Carousel,
+            Filter, Particles, Modals, Profile Popup,
+            Rotating Hero Text, Course Transition Animations,
+            Stitch MCP Persona Curation Panel
    ============================================================ */
 
 (function () {
   'use strict';
-  
+
   // Lock scroll immediately for intro loader
   document.body.style.overflow = 'hidden';
+
+  // ── PAGE LOADER — PRESERVED EXACTLY ──────────────────────────
+  window.addEventListener('load', () => {
+    const loader = document.getElementById('pageLoader');
+    if (loader) {
+      setTimeout(() => {
+        loader.classList.add('loaded');
+        document.body.style.overflow = '';
+        // Show profile popup after loader finishes (unless already seen)
+        setTimeout(() => showProfilePopupIfNew(), 600);
+      }, 2500);
+    }
+  });
 
   // ── NAVBAR SCROLL EFFECT ─────────────────────────────────────
   const navbar = document.getElementById('navbar');
@@ -33,31 +48,11 @@
     hamburger.classList.toggle('open');
   });
 
-  // Close nav on link click
   navLinks.querySelectorAll('a').forEach(a => {
     a.addEventListener('click', () => {
       navLinks.classList.remove('mobile-open');
     });
   });
-
-  // ── ACTIVE NAV LINK (scroll-based) ──────────────────────────
-  const sections = document.querySelectorAll('section[id]');
-  const navItems = document.querySelectorAll('.nav-link');
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        navItems.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${entry.target.id}`) {
-            link.classList.add('active');
-          }
-        });
-      }
-    });
-  }, { threshold: 0.4 });
-
-  sections.forEach(s => observer.observe(s));
 
   // ── SEARCH OVERLAY ───────────────────────────────────────────
   const searchBtn = document.getElementById('searchBtn');
@@ -65,22 +60,18 @@
   const searchOverlay = document.getElementById('searchOverlay');
   const searchInput = document.getElementById('searchInput');
 
-  searchBtn.addEventListener('click', () => {
-    searchOverlay.classList.add('open');
-    setTimeout(() => searchInput.focus(), 100);
-  });
+  if (searchBtn) {
+    searchBtn.addEventListener('click', () => {
+      searchOverlay.classList.add('open');
+      setTimeout(() => searchInput.focus(), 100);
+    });
+  }
 
-  searchClose.addEventListener('click', () => {
-    searchOverlay.classList.remove('open');
-  });
-
-  searchOverlay.addEventListener('click', (e) => {
-    if (e.target === searchOverlay) searchOverlay.classList.remove('open');
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') searchOverlay.classList.remove('open');
-  });
+  if (searchClose) {
+    searchClose.addEventListener('click', () => {
+      searchOverlay.classList.remove('open');
+    });
+  }
 
   // ── HERO PARTICLES ───────────────────────────────────────────
   const particlesContainer = document.getElementById('particles');
@@ -88,7 +79,7 @@
   function createParticles() {
     if (!particlesContainer) return;
     const count = 18;
-    const colors = ['#2563EB', '#60a5fa', '#F59E0B', '#93c5fd'];
+    const colors = ['#C8A951', '#1F3A5F', '#D4B86A', '#2B4F7A'];
 
     for (let i = 0; i < count; i++) {
       const p = document.createElement('div');
@@ -101,7 +92,7 @@
         width: ${2 + Math.random() * 3}px;
         height: ${2 + Math.random() * 3}px;
         background: ${colors[Math.floor(Math.random() * colors.length)]};
-        opacity: ${0.2 + Math.random() * 0.4};
+        opacity: ${0.15 + Math.random() * 0.3};
       `;
       particlesContainer.appendChild(p);
     }
@@ -116,9 +107,6 @@
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-      } else {
-        // Retriggering: remove class when out of view
-        entry.target.classList.remove('visible');
       }
     });
   }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
@@ -129,7 +117,7 @@
   const statsSection = document.getElementById('stats');
   let statsCounted = false;
 
-  function animateCounter(el, target, suffix) {
+  function animateCounter(el, target) {
     const duration = 2000;
     const start = performance.now();
     const isLarge = target >= 1000000;
@@ -156,28 +144,16 @@
   }
 
   const statsObserver = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting) {
-      if (!statsCounted) {
-        statsCounted = true;
-        const items = document.querySelectorAll('.stat-item');
-        items.forEach((item, index) => {
-          const count = parseInt(item.dataset.count);
-          const suffix = item.dataset.suffix || '';
-          const counterEl = item.querySelector('.counter');
-          
-          const delay = 100 + (index * 400); 
-          
-          setTimeout(() => {
-            if (counterEl && count && statsCounted) {
-              animateCounter(counterEl, count, suffix);
-            }
-          }, delay);
-        });
-      }
-    } else {
-      // Retriggering: Reset when out of view
-      statsCounted = false;
-      document.querySelectorAll('.stat-item .counter').forEach(el => el.textContent = '0');
+    if (entries[0].isIntersecting && !statsCounted) {
+      statsCounted = true;
+      const items = document.querySelectorAll('.stat-item');
+      items.forEach((item, index) => {
+        const count = parseInt(item.dataset.count);
+        const counterEl = item.querySelector('.counter');
+        setTimeout(() => {
+          if (counterEl && count) animateCounter(counterEl, count);
+        }, index * 400);
+      });
     }
   }, { threshold: 0.5 });
 
@@ -186,267 +162,452 @@
   // ── TESTIMONIALS CAROUSEL ────────────────────────────────────
   const track = document.getElementById('testimonialTrack');
   const dots = document.querySelectorAll('.dot');
-  const prevBtn = document.getElementById('prevBtn');
-  const nextBtn = document.getElementById('nextBtn');
   let currentSlide = 0;
-  let autoSlideInterval;
 
   function goToSlide(index) {
+    if (!track) return;
     const cards = track.querySelectorAll('.testimonial-card');
     currentSlide = (index + cards.length) % cards.length;
     track.style.transform = `translateX(-${currentSlide * 100}%)`;
-
-    dots.forEach((d, i) => {
-      d.classList.toggle('active', i === currentSlide);
-    });
-  }
-
-  function startAutoSlide() {
-    autoSlideInterval = setInterval(() => goToSlide(currentSlide + 1), 5000);
-  }
-
-  function stopAutoSlide() {
-    clearInterval(autoSlideInterval);
-  }
-
-  if (prevBtn && nextBtn) {
-    prevBtn.addEventListener('click', () => {
-      stopAutoSlide();
-      goToSlide(currentSlide - 1);
-      startAutoSlide();
-    });
-
-    nextBtn.addEventListener('click', () => {
-      stopAutoSlide();
-      goToSlide(currentSlide + 1);
-      startAutoSlide();
-    });
+    dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
   }
 
   dots.forEach(dot => {
-    dot.addEventListener('click', () => {
-      stopAutoSlide();
-      goToSlide(parseInt(dot.dataset.index));
-      startAutoSlide();
-    });
+    dot.addEventListener('click', () => goToSlide(parseInt(dot.dataset.index)));
   });
 
-  startAutoSlide();
-
-  // ── PROGRAMME FILTER ─────────────────────────────────────────
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const progCards = document.querySelectorAll('.prog-card');
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const filter = btn.dataset.filter;
-
-      progCards.forEach(card => {
-        if (filter === 'all' || card.dataset.category === filter) {
-          card.style.display = 'flex';
-          card.style.animation = 'none';
-          requestAnimationFrame(() => {
-            card.style.animation = '';
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(20px)';
-            requestAnimationFrame(() => {
-              card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-              card.style.opacity = '1';
-              card.style.transform = 'translateY(0)';
-            });
-          });
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    });
-  });
+  if (track) setInterval(() => goToSlide(currentSlide + 1), 6000);
 
   // ── VIDEO MODAL ──────────────────────────────────────────────
   const videoModal = document.getElementById('videoModal');
   const watchVideoBtn = document.getElementById('watchVideoBtn');
   const modalClose = document.getElementById('modalClose');
-  const videoPlayBtn = document.querySelector('.video-play-btn');
-  const videoOverlay = document.querySelector('.video-overlay');
 
-  function openModal() {
-    videoModal.classList.add('open');
+  if (watchVideoBtn) watchVideoBtn.addEventListener('click', () => videoModal.classList.add('open'));
+  if (modalClose) modalClose.addEventListener('click', () => videoModal.classList.remove('open'));
+
+  // ══════════════════════════════════════════════════════════════
+  // ── ROTATING HERO TEXT ────────────────────────────────────────
+  // ══════════════════════════════════════════════════════════════
+  function initRotatingText() {
+    const items = document.querySelectorAll('.rotating-item');
+    if (!items.length) return;
+
+    let current = 0;
+    const interval = 2800; // ms per phrase
+
+    function rotateNext() {
+      const prev = items[current];
+      prev.classList.remove('active');
+      prev.classList.add('exit');
+
+      setTimeout(() => {
+        prev.classList.remove('exit');
+      }, 500);
+
+      current = (current + 1) % items.length;
+      items[current].classList.add('active');
+    }
+
+    setTimeout(() => {
+      setInterval(rotateNext, interval);
+    }, 2000);
+  }
+
+  // ══════════════════════════════════════════════════════════════
+  // ── PERSONA CURATION DATA ─────────────────────────────────────
+  // ══════════════════════════════════════════════════════════════
+
+  const PERSONA_DATA = {
+    student: {
+      emoji: '🎓',
+      label: 'Student / Learner',
+      rotatingOverride: 'for everyone.',
+      curationTitle: 'Your Future in Digital Business',
+      note: 'We recommend starting with our multi-disciplinary undergraduate degree or foundational certificates designed for early careers.',
+      recommendations: [
+        { name: 'BBA in Digital Business & Entrepreneurship', icon: '🚀', desc: 'A 3-year online degree from IIMB.', meta: ['Online Degree', 'Degree'], link: 'https://iimbx.iimb.ac.in/bba-dbe/' },
+        { name: 'AI for Managers Programme', icon: '🤖', desc: 'Bridge the gap between AI and business.', meta: ['Certificate', 'Most Popular'], link: '#' }
+      ],
+      alsoOffer: ['40+ SWAYAM Credit Courses', 'Digital Literacy Badges', 'Internship Certificates'],
+      partnerships: [
+        { name: 'National Education Policy (NEP) 2020', desc: 'Compliant flexible exit options.', link: '#' }
+      ],
+      highlightCardTitle: 'BBA in Digital Business'
+    },
+    professional: {
+      emoji: '💼',
+      label: 'Working Professional',
+      rotatingOverride: 'for professionals.',
+      curationTitle: 'Accelerate Your Career',
+      note: 'Upskill with industry-aligned certificate programmes designed for high-impact roles without pausing your career.',
+      recommendations: [
+        { name: 'AI for Managers Programme', icon: '🤖', desc: 'Practical AI strategy for leaders.', meta: ['High Impact', '16 Months'], link: '#' },
+        { name: 'FinTech Certificate Programme', icon: '📈', desc: 'Future-ready finance & technology.', meta: ['Certificate', '6 Months'], link: '#' }
+      ],
+      alsoOffer: ['Executive Short Courses', 'LinkedIn Integrated Badges', 'Global Alumni Network'],
+      partnerships: [
+        { name: 'Corporate Learning (B2B)', desc: 'Custom enterprise upskilling solutions.', link: '#' }
+      ],
+      highlightCardTitle: 'AI for Managers'
+    },
+    healthcare: {
+      emoji: '🏥',
+      label: 'Healthcare Professional',
+      rotatingOverride: 'without walls.',
+      curationTitle: 'Leadership in Medicine',
+      note: 'Our PCHM programme brings world-class management expertise to doctors and hospital administrators.',
+      recommendations: [
+        { name: 'Professional Certificate in Hospital Management', icon: '🏥', desc: 'The gold standard for hospital leaders.', meta: ['12 Months', 'Top Rated'], link: '#' },
+        { name: 'AI in Healthcare Operations', icon: '🔬', desc: 'Future-proof your medical practice.', meta: ['Coming Soon'], link: '#' }
+      ],
+      alsoOffer: ['Public Health MOOCs', 'Operation Excellence Toolkits', 'Admin Case Studies'],
+      partnerships: [
+        { name: 'Public Health Department Collaborations', desc: 'Empowering government medical officers.', link: '#' }
+      ],
+      highlightCardTitle: 'Hospital Management'
+    },
+    educator: {
+      emoji: '📚',
+      label: 'Educator / Professor',
+      rotatingOverride: 'for Institutions.',
+      curationTitle: 'Elevate Your Teaching',
+      note: 'Learn to design and deliver high-quality digital learning experiences with our Faculty Development Programme.',
+      recommendations: [
+        { name: 'Faculty Development Programme (FDP)', icon: '📐', desc: 'Pedagogical excellence for digital age.', meta: ['Certification'], link: '#' },
+        { name: 'Sangam Digital Learning Community', icon: '🤝', desc: 'Peer-to-peer network for professors.', meta: ['Community Free'], link: 'https://sangamdlc.org' }
+      ],
+      alsoOffer: ['Course Design Workshops', 'LMS Integration Guides', 'Case Writing Pedagogy'],
+      partnerships: [
+        { name: 'Academic Partnership Programme', desc: 'Lend IIMB courses to your college.', link: '#' }
+      ],
+      highlightCardTitle: 'Faculty Development'
+    },
+    pilot: {
+      emoji: '✈️',
+      label: 'Aviation Professional',
+      rotatingOverride: 'at internet scale.',
+      curationTitle: 'Master the Skies & Business',
+      note: 'Built for aviation leaders to bridge the gap between operational excellence and management strategy.',
+      recommendations: [
+        { name: 'Airlines Management Programme', icon: '✈️', desc: 'Strategic management for airlines.', meta: ['Industry Focused'], link: '#' },
+        { name: 'Supply Chain Management', icon: '📦', desc: 'Mastering logistics and delivery.', meta: ['Certificate'], link: '#' }
+      ],
+      alsoOffer: ['Operational Excellence Toolkits', 'Aviation Case Studies'],
+      partnerships: [
+        { name: 'Industry Collaborations', desc: 'Direct MoUs with airline carriers.', link: '#' }
+      ],
+      highlightCardTitle: 'Airlines Management'
+    },
+    institution: {
+      emoji: '🏛️',
+      label: 'Institution',
+      rotatingOverride: 'for Institutions.',
+      curationTitle: 'Institutional Excellence',
+      note: 'IIMBx partners with universities and corporations to deliver custom learning solutions and community platforms.',
+      recommendations: [
+        { name: 'Sangam DLC (Digital Learning Community)', icon: '🤝', desc: 'Collaborative hub for educators.', meta: ['Community', 'Free'], link: 'https://sangamdlc.org' },
+        { name: 'Academic Partnership Programme', icon: '🏛️', desc: 'Onboard IIMB courses to your LMS.', meta: ['MoU Required'], link: '#' }
+      ],
+      alsoOffer: ['Custom LMS Hosting', 'Blended Learning Solutions', 'Corporate Training Badges'],
+      partnerships: [
+        { name: 'Digital Learning Day 2025', desc: 'Annual event for academic partners.', link: '#' },
+        { name: 'Sangam Project Partnerships', desc: 'Joint research in digital pedagogy.', link: '#' }
+      ],
+      highlightCardTitle: 'Faculty Development'
+    },
+    government: {
+      emoji: '⚖️',
+      label: 'Government / Public Servant',
+      rotatingOverride: 'at internet scale.',
+      curationTitle: 'Public Service Leadership',
+      note: 'IIMBx powers major government digital learning initiatives across India, training thousands of civil servants.',
+      recommendations: [
+        { name: 'iGOT Karmayogi Courses', icon: '🇮🇳', desc: 'MOOCs for Indias civil services.', meta: ['Karmayogi Portal'], link: 'https://igotkarmayogi.gov.in/' },
+        { name: 'Leadership for Public Healthcare', icon: '🏥', desc: 'PCHM for government doctors.', meta: ['Gov Spec'], link: '#' }
+      ],
+      alsoOffer: ['Effective Business Communication', 'Statistical Literacy for Policy', 'Public Finance Badges'],
+      partnerships: [
+        { name: 'Mission Karmayogi', desc: 'National Capacity Building Partnership.', link: '#' },
+        { name: 'DoPT Collaborations', desc: 'Direct state and central government MoUs.', link: '#' }
+      ],
+      highlightCardTitle: 'Hospital Management'
+    },
+    other: {
+      emoji: '🔭',
+      label: 'Explorer',
+      rotatingOverride: 'Anywhere in the world.',
+      curationTitle: 'Explore the World of IIMBx',
+      note: 'Welcome! Discover a curated selection of world-class management programmes from IIM Bangalore.',
+      recommendations: [
+        { name: 'Explore Full Programme Catalog', icon: '📖', desc: 'Review all available paths.', meta: ['40+ Courses'], link: '#programmes' },
+        { name: 'View MOOCs on edX', icon: '🌐', desc: 'International certificate paths.', meta: ['External'], link: 'https://www.edx.org/school/iimbx' }
+      ],
+      alsoOffer: ['IIMBx Blog', 'Newsletter Updates', 'Alumni Stories'],
+      partnerships: [
+        { name: 'SWAYAM Initiative', desc: 'MOOCs for all Indian learners.', link: 'https://swayam.gov.in/nc_details/IIMB' }
+      ],
+      highlightCardTitle: 'AI for Managers'
+    }
+  };
+
+  // ══════════════════════════════════════════════════════════════
+  // ── CURATION PANEL POPULATION ─────────────────────────────────
+  // ══════════════════════════════════════════════════════════════
+
+  function populateCurationPanel(personaKey) {
+    const data = PERSONA_DATA[personaKey];
+    if (!data) return;
+
+    const panel = document.getElementById('curationPanel');
+    if (!panel) return;
+
+    let html = `
+      <div class="cp-header">
+        <div class="cp-header-top">
+          <img src="https://iimbx.iimb.ac.in/wp-content/uploads/2026/04/IIMbx-new-logoo-scaled_11zon-2_11zon_11zon.webp" alt="IIMBx Logo" class="cp-iimbx-asset">
+          <button class="cp-close" id="cpClose">✕</button>
+        </div>
+        <div class="cp-persona-badge">
+          <span>${data.emoji}</span>
+          <span>${data.label}</span>
+        </div>
+        <h2 class="cp-heading">${data.curationTitle}</h2>
+        <p class="cp-sub">Tailored recommendations based on your profile.</p>
+      </div>
+
+      <div class="cp-body">
+        <!-- Message -->
+        <div class="cp-message-card">
+          ${data.note}
+        </div>
+
+        <!-- Recommendations -->
+        <div class="cp-section">
+          <p class="cp-section-label">Top Recommendations</p>
+          <div class="cp-prog-list">
+            ${data.recommendations.map((p, i) => `
+              <a href="${p.link}" class="cp-prog-card ${i === 0 ? 'top-pick' : 'secondary'}">
+                <div class="cp-prog-icon">${p.icon}</div>
+                <div class="cp-prog-text">
+                  <div class="cp-prog-name">${p.name}</div>
+                  <p class="cp-prog-desc">${p.desc}</p>
+                  <div class="cp-prog-meta">
+                    ${p.meta.map(m => `<span class="cp-meta-chip">${m}</span>`).join('')}
+                  </div>
+                </div>
+                <div class="cp-prog-arrow">→</div>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Also Offer -->
+        <div class="cp-section">
+          <p class="cp-section-label">Also For You</p>
+          <div class="cp-also-available">
+            ${data.alsoOffer.map(o => `<span class="cp-chip">${o}</span>`).join('')}
+          </div>
+        </div>
+
+        <!-- Partnerships -->
+        <div class="cp-section">
+          <p class="cp-section-label">Key Projects & Partnerships</p>
+          <div class="cp-partnership-list">
+            ${data.partnerships.map(pr => `
+              <div class="cp-partnership-item">
+                <div class="cp-partnership-icon">✨</div>
+                <div class="cp-partnership-text">
+                  <strong>${pr.name}</strong>
+                  <span>${pr.desc}</span>
+                  ${pr.link !== '#' ? `<a href="${pr.link}" target="_blank" class="cp-partnership-link">Learn More →</a>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+
+      <div class="cp-footer">
+        <a href="#programmes" class="cp-btn-primary" id="cpStartLearning">
+          <span>Start Learning Today</span>
+          <span>→</span>
+        </a>
+        <button class="cp-btn-catalog" id="cpBrowseCatalog">Browse Full Catalog</button>
+      </div>
+    `;
+
+    panel.innerHTML = html;
+
+    // Attach local events
+    document.getElementById('cpClose').addEventListener('click', closeCurationPanel);
+    document.getElementById('cpBrowseCatalog').addEventListener('click', () => {
+      closeCurationPanel();
+      document.getElementById('programmes').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('cpStartLearning').addEventListener('click', (e) => {
+      e.preventDefault();
+      closeCurationPanel();
+      triggerSpotlight(data.highlightCardTitle);
+    });
+  }
+
+  function openCurationPanel() {
+    document.getElementById('curationPanel').classList.add('open');
+    document.getElementById('curationOverlay').classList.add('open');
     document.body.style.overflow = 'hidden';
   }
 
-  function closeModal() {
-    videoModal.classList.remove('open');
+  function closeCurationPanel() {
+    document.getElementById('curationPanel').classList.remove('open');
+    document.getElementById('curationOverlay').classList.remove('open');
     document.body.style.overflow = '';
   }
 
-  if (watchVideoBtn) watchVideoBtn.addEventListener('click', openModal);
-  if (videoPlayBtn) videoPlayBtn.addEventListener('click', openModal);
-  if (videoOverlay) videoOverlay.addEventListener('click', openModal);
-  if (modalClose) modalClose.addEventListener('click', closeModal);
+  // ══════════════════════════════════════════════════════════════
+  // ── SPOTLIGHT ANIMATION LOGIC ─────────────────────────────────
+  // ══════════════════════════════════════════════════════════════
 
-  if (videoModal) {
-    videoModal.addEventListener('click', (e) => {
-      if (e.target === videoModal) closeModal();
+  function triggerSpotlight(titleFragment) {
+    const cards = document.querySelectorAll('.prog-card');
+    let targetCard = null;
+
+    cards.forEach(card => {
+      const title = card.querySelector('.prog-title');
+      if (title && title.textContent.includes(titleFragment)) {
+        targetCard = card;
+      }
     });
-  }
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeModal();
-  });
+    if (targetCard) {
+      // Clear previous spotlights
+      document.querySelectorAll('.prog-card').forEach(c => {
+        c.classList.remove('persona-spotlight');
+        const oldBadge = c.querySelector('.persona-attention-badge');
+        if (oldBadge) oldBadge.remove();
+      });
 
-  // ── PAGE LOADER ──────────────────────────────────────────────
-  window.addEventListener('load', () => {
-    const loader = document.getElementById('pageLoader');
-    if (loader) {
+      // Scroll to it
+      targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      // Apply spotlight after scroll
       setTimeout(() => {
-        loader.classList.add('loaded');
-        document.body.style.overflow = ''; // Re-enable scroll
-      }, 2500); // 2.5s for brand intro
-    }
-  });
+        targetCard.classList.add('persona-spotlight');
 
-  // ── SWIFT TRANSITION ─────────────────────────────────────────
-  function triggerSwiftTransition(callback) {
-    const swift = document.getElementById('swiftTransition');
-    if (!swift) {
-      if (callback) callback();
-      return;
-    }
-    
-    swift.classList.add('active');
-    
-    setTimeout(() => {
-      if (callback) callback();
-    }, 400);
-
-    setTimeout(() => {
-      swift.classList.remove('active');
-    }, 850);
-  }
-
-  // ── SMOOTH SCROLL FOR ANCHOR LINKS ───────────────────────────
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', (e) => {
-      const targetId = anchor.getAttribute('href');
-      if (targetId === '#') return;
-      
-      const target = document.querySelector(targetId);
-      if (target) {
-        e.preventDefault();
-        
-        triggerSwiftTransition(() => {
-          const offset = 80; // height of fixed navbar approx
-          const bodyRect = document.body.getBoundingClientRect().top;
-          const elementRect = target.getBoundingClientRect().top;
-          const elementPosition = elementRect - bodyRect;
-          const offsetPosition = elementPosition - offset;
-
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: 'auto'
-          });
-
-          // Update active state manually
-          document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-          if (anchor.classList.contains('nav-link')) {
-            anchor.classList.add('active');
-          }
-        });
-      }
-    });
-  });
-
-  // ── HERO CARD MICRO-INTERACTIONS ─────────────────────────────
-  document.querySelectorAll('.floating-card').forEach(card => {
-    card.addEventListener('mouseenter', () => {
-      card.style.animationPlayState = 'paused';
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.animationPlayState = 'running';
-    });
-  });
-
-  // ── LOGO RE-TRIGGER ANIMATION ────────────────────────────────
-  function retriggerAllLogos() {
-    document.querySelectorAll('.dotted-x').forEach(svg => {
-      svg.classList.remove('pop');
-      void svg.offsetWidth; // Force reflow
-      svg.classList.add('pop');
-    });
-  }
-
-  function retriggerSpecificLogo(e) {
-    const svg = e.currentTarget.querySelector('.dotted-x');
-    if (svg) {
-      svg.classList.remove('pop');
-      void svg.offsetWidth;
-      svg.classList.add('pop');
+        // Add attention badge
+        const badge = document.createElement('div');
+        badge.className = 'persona-attention-badge';
+        badge.textContent = '✨ YOUR TOP PICK';
+        targetCard.appendChild(badge);
+      }, 400);
     }
   }
 
-  // Trigger every 60 seconds slowly and naturally
-  setInterval(retriggerAllLogos, 60000);
+  // ══════════════════════════════════════════════════════════════
+  // ── POPUP & PERSONA FLOW ──────────────────────────────────────
+  // ══════════════════════════════════════════════════════════════
 
-  // Trigger on hover for instant feedback
-  document.querySelectorAll('.brand-logo, .footer-logo, .loader-logo').forEach(logo => {
-    logo.addEventListener('mouseenter', retriggerSpecificLogo);
-  });
+  let selectedPersona = null;
 
-  // ── PROG CARD TILT ───────────────────────────────────────────
-  document.querySelectorAll('.prog-card, .impact-card').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
-      const y = ((e.clientY - rect.top) / rect.height - 0.5) * -6;
-      card.style.transform = `translateY(-6px) rotateX(${y}deg) rotateY(${x}deg)`;
+  function showProfilePopupIfNew() {
+    const seen = localStorage.getItem('iimbx_profile_seen');
+    if (seen) return;
+    const popup = document.getElementById('profilePopup');
+    if (popup) popup.classList.remove('hidden');
+  }
+
+  function hidePopup() {
+    const popup = document.getElementById('profilePopup');
+    if (popup) popup.classList.add('hidden');
+    localStorage.setItem('iimbx_profile_seen', 'true');
+  }
+
+  // Persona card click in popup
+  const personaGrid = document.getElementById('personaGrid');
+  if (personaGrid) {
+    personaGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.persona-card');
+      if (!card) return;
+
+      document.querySelectorAll('.persona-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+
+      selectedPersona = card.dataset.persona;
+      const label = card.dataset.label;
+      const emoji = card.querySelector('.persona-emoji')?.textContent || '🎉';
+
+      // Update step 2
+      const emojiEl = document.getElementById('popupPersonaEmoji');
+      const nameEl = document.getElementById('popupPersonaName');
+      if (emojiEl) emojiEl.textContent = emoji;
+      if (nameEl) nameEl.textContent = label;
+
+      // Transition to step 2
+      setTimeout(() => {
+        document.getElementById('popupStep1').classList.add('hidden');
+        document.getElementById('popupStep2').classList.remove('hidden');
+      }, 300);
     });
+  }
 
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
+  // "Show Curated Offers" button
+  const popupPersonalise = document.getElementById('popupPersonalise');
+  if (popupPersonalise) {
+    popupPersonalise.addEventListener('click', () => {
+      if (selectedPersona) {
+        populateCurationPanel(selectedPersona);
+        hidePopup();
 
-  // ── MAGNETIC BUTTONS ─────────────────────────────────────────
-  const magneticElements = document.querySelectorAll('.btn-primary, .btn-signin, .btn-video, .video-play-btn');
+        // Lock background rotating text to persona relevant phrase
+        const data = PERSONA_DATA[selectedPersona];
+        const rot0 = document.querySelector('.rotating-item[data-index="0"]');
+        if (rot0 && data) rot0.textContent = data.rotatingOverride;
 
-  magneticElements.forEach(el => {
-    el.addEventListener('mousemove', (e) => {
-      const rect = el.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-
-      el.style.transform = `translate(${x * 0.35}px, ${y * 0.35}px)`;
-      
-      const sub = el.querySelector('svg, .play-circle');
-      if (sub) {
-        sub.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
-      }
-    });
-
-    el.addEventListener('mouseleave', () => {
-      el.style.transform = '';
-      const sub = el.querySelector('svg, .play-circle');
-      if (sub) sub.style.transform = '';
-    });
-  });
-
-  // ── ANNOUNCEMENT BANNER ──────────────────────────────────────
-  const announcementBar = document.getElementById('announcementBar');
-  const announcementClose = document.getElementById('announcementClose');
-
-  if (announcementClose && announcementBar) {
-    announcementClose.addEventListener('click', () => {
-      announcementBar.classList.add('hidden');
-      // When banner is hidden, bring navbar to top
-      const navbar = document.getElementById('navbar');
-      if (navbar) {
-        navbar.style.top = '0';
+        // Open curated side panel
+        setTimeout(openCurationPanel, 400);
+      } else {
+        hidePopup();
       }
     });
   }
 
-  console.log('%c IIMBx Revamp Wireframe v1.0 ✓', 'color: #2563EB; font-size: 14px; font-weight: bold;');
+  const popupMainSite = document.getElementById('popupMainSite');
+  if (popupMainSite) {
+    popupMainSite.addEventListener('click', () => {
+      hidePopup();
+    });
+  }
+
+  const popupSkip = document.getElementById('popupSkip');
+  if (popupSkip) {
+    popupSkip.addEventListener('click', hidePopup);
+  }
+
+  // Overlay click to close
+  const curationOverlay = document.getElementById('curationOverlay');
+  if (curationOverlay) {
+    curationOverlay.addEventListener('click', closeCurationPanel);
+  }
+
+  // ── INIT ──
+  initRotatingText();
+
+  // Handle course transitions (preserved from previous turn)
+  document.querySelectorAll('.prog-card-link').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const course = this.dataset.course || 'default';
+      const url = this.getAttribute('href');
+      // Show loader overlay animation before opening
+      const overlay = document.getElementById('courseTransitionOverlay');
+      if (overlay) {
+        overlay.classList.add('active');
+        setTimeout(() => {
+          window.open(url, '_blank');
+          setTimeout(() => overlay.classList.remove('active'), 500);
+        }, 1200);
+      }
+    });
+  });
+
 })();

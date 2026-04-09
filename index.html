@@ -4,9 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IIMBx — Digital Learning Foundation | Wireframe Revamp</title>
+  <title>IIMBx — Digital Learning Foundation | IIM Bangalore</title>
   <meta name="description"
-    content="IIMBx, the digital learning initiative of IIM Bangalore, offering world-class online programmes and executive education to professionals globally." />
+    content="IIMBx, the digital learning initiative of IIM Bangalore, offering world-class management education to professionals globally through online programmes and executive education." />
+  <meta name="keywords" content="IIM Bangalore, IIMBx, online MBA, management education, AI for managers, hospital management, airlines management, faculty development" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -16,51 +17,166 @@
 </head>
 
 <body>
+
+  <!-- ============================================================ -->
+  <!-- PAGE LOADER — PRESERVED EXACTLY AS IS                        -->
+  <!-- ============================================================ -->
   <div class="page-loader" id="pageLoader">
     <div class="loader-content">
-      <div class="loader-logo">iimb<span class="logo-x"><svg class="dotted-x pop" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="8" class="dot d-center"></circle>
-            <circle cx="32" cy="32" r="7" class="dot d-tl-1"></circle>
-            <circle cx="18" cy="18" r="6" class="dot d-tl-2"></circle>
-            <circle cx="5" cy="5" r="5" class="dot d-tl-3"></circle>
-            <circle cx="68" cy="32" r="7" class="dot d-tr-1"></circle>
-            <circle cx="82" cy="18" r="6" class="dot d-tr-2"></circle>
-            <circle cx="95" cy="5" r="5" class="dot d-tr-3"></circle>
-            <circle cx="32" cy="68" r="7" class="dot d-bl-1"></circle>
-            <circle cx="18" cy="82" r="6" class="dot d-bl-2"></circle>
-            <circle cx="5" cy="95" r="5" class="dot d-bl-3"></circle>
-            <circle cx="68" cy="68" r="7" class="dot d-br-1"></circle>
-            <circle cx="82" cy="82" r="6" class="dot d-br-2"></circle>
-            <circle cx="95" cy="95" r="5" class="dot d-br-3"></circle>
-          </svg></span></div>
+      <div class="loader-logo-modern">
+        <img src="https://iimbx.iimb.ac.in/wp-content/uploads/2026/04/IIMbx-new-logoo-scaled_11zon-2_11zon_11zon.webp" 
+             alt="IIMBx Logo" class="loader-main-asset">
+      </div>
       <p class="loader-tagline">Digital Learning Foundation</p>
       <div class="loader-line"></div>
     </div>
   </div>
+
+  <!-- Swift internal transition — preserved -->
   <div class="swift-transition" id="swiftTransition"></div>
 
   <!-- ============================================================ -->
-  <!-- NAVIGATION -->
+  <!-- PROFILE ONBOARDING POPUP                                      -->
+  <!-- ============================================================ -->
+  <div class="profile-popup-overlay" id="profilePopup">
+    <div class="profile-popup-card">
+
+      <!-- Step 1: Who are you? -->
+      <div class="popup-step" id="popupStep1">
+        <div class="popup-logo-header-modern">
+          <img src="https://iimbx.iimb.ac.in/wp-content/uploads/2026/04/IIMbx-new-logoo-scaled_11zon-2_11zon_11zon.webp"
+            alt="IIMBx Official" class="popup-iimbx-asset">
+        </div>
+
+        <h2 class="popup-heading">Welcome! Who are you?</h2>
+        <p class="popup-sub">Help us personalise IIMBx for you — we'll highlight programmes and stories most relevant to your journey.</p>
+
+        <div class="persona-grid" id="personaGrid">
+          <button class="persona-card" data-persona="student" data-label="Student">
+            <span class="persona-emoji">🎓</span>
+            <span class="persona-title">Student</span>
+            <span class="persona-desc">Undergraduate or fresh graduate</span>
+          </button>
+          <button class="persona-card" data-persona="professional" data-label="Professional">
+            <span class="persona-emoji">💼</span>
+            <span class="persona-title">Working Professional</span>
+            <span class="persona-desc">Manager or corporate leader</span>
+          </button>
+          <button class="persona-card" data-persona="healthcare" data-label="Healthcare Professional">
+            <span class="persona-emoji">🏥</span>
+            <span class="persona-title">Healthcare</span>
+            <span class="persona-desc">Doctor, nurse or hospital admin</span>
+          </button>
+          <button class="persona-card" data-persona="educator" data-label="Educator">
+            <span class="persona-emoji">📚</span>
+            <span class="persona-title">Educator / Professor</span>
+            <span class="persona-desc">Faculty or academic professional</span>
+          </button>
+          <button class="persona-card" data-persona="pilot" data-label="Aviation Professional">
+            <span class="persona-emoji">✈️</span>
+            <span class="persona-title">Aviation Professional</span>
+            <span class="persona-desc">Pilot, crew or airline manager</span>
+          </button>
+          <button class="persona-card" data-persona="institution" data-label="Institution / Organisation">
+            <span class="persona-emoji">🏛️</span>
+            <span class="persona-title">Institution</span>
+            <span class="persona-desc">University, company or NGO</span>
+          </button>
+          <button class="persona-card" data-persona="government" data-label="Government / Civil Servant">
+            <span class="persona-emoji">🏛️</span>
+            <span class="persona-title">Government</span>
+            <span class="persona-desc">Civil servant or policy maker</span>
+          </button>
+          <button class="persona-card" data-persona="other" data-label="Explorer">
+            <span class="persona-emoji">🔭</span>
+            <span class="persona-title">Just Exploring</span>
+            <span class="persona-desc">Curious about what we offer</span>
+          </button>
+        </div>
+
+        <button class="popup-skip" id="popupSkip">Skip for now — show me everything →</button>
+      </div>
+
+      <!-- Step 2: Next steps -->
+      <div class="popup-step hidden" id="popupStep2">
+        <span class="popup-step2-emoji" id="popupPersonaEmoji">🎉</span>
+        <span class="popup-persona-name" id="popupPersonaName">Student</span>
+        <h2 class="popup-heading">Your IIMBx is ready.</h2>
+        <p class="popup-sub">We've highlighted programmes and stories most relevant to your profile. How would you like to proceed?</p>
+
+        <div class="popup-actions">
+          <button class="popup-btn-primary" id="popupPersonalise">
+            <span>Show me what's curated for me ✦</span>
+            <span class="popup-btn-arrow">→</span>
+          </button>
+          <button class="popup-btn-secondary" id="popupMainSite">
+            <span>Take me to the main website</span>
+            <span class="popup-btn-arrow">↗</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PERSONA CURATION SIDE PANEL (Designed via Stitch MCP)        -->
+  <!-- ============================================================ -->
+  <div class="curation-overlay" id="curationOverlay"></div>
+  <aside class="curation-panel" id="curationPanel" aria-hidden="true">
+    <!-- Populated by script.js per selected persona -->
+  </aside>
+
+  <!-- ============================================================ -->
+  <!-- COURSE TRANSITION OVERLAY                                     -->
+  <!-- ============================================================ -->
+  <div class="ct-overlay" id="courseTransitionOverlay">
+    <div class="ct-inner">
+      <div class="ct-logo">iimb<span class="ct-logo-x-suffix">x</span></div>
+      <div class="ct-animation-area" id="ctAnimArea"></div>
+      <p class="ct-message" id="ctMessage">Taking you there...</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- ANNOUNCEMENT BANNER                                           -->
+  <!-- ============================================================ -->
+  <div class="announcement-bar" id="announcementBar">
+    <div class="announcement-inner">
+      <div class="announcement-track">
+        <span class="announcement-item">🎓 AI for Managers — Batch 4 Now Open</span>
+        <span class="announcement-sep">•</span>
+        <span class="announcement-item">🏥 PCHM Programme — 5th Batch: June 2025</span>
+        <span class="announcement-sep">•</span>
+        <span class="announcement-item">✈️ Airlines Management — Limited Seats Available</span>
+        <span class="announcement-sep">•</span>
+        <span class="announcement-item">📚 Faculty Development 2025 — Applications Open</span>
+        <span class="announcement-sep">•</span>
+        <span class="announcement-item">🎓 AI for Managers — Batch 4 Now Open</span>
+        <span class="announcement-sep">•</span>
+        <span class="announcement-item">🏥 PCHM Programme — 5th Batch: June 2025</span>
+        <span class="announcement-sep">•</span>
+        <span class="announcement-item">✈️ Airlines Management — Limited Seats Available</span>
+        <span class="announcement-sep">•</span>
+        <span class="announcement-item">📚 Faculty Development 2025 — Applications Open</span>
+        <span class="announcement-sep">•</span>
+      </div>
+    </div>
+    <button class="announcement-close" id="announcementClose" aria-label="Close">✕</button>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- NAVIGATION                                                    -->
   <!-- ============================================================ -->
   <nav id="navbar" class="navbar">
     <div class="nav-container">
       <div class="nav-brand">
-        <div class="brand-logo">
-          <span class="logo-iimb">iimb</span><span class="logo-x"><svg class="dotted-x pop" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="8" class="dot d-center"></circle>
-              <circle cx="32" cy="32" r="7" class="dot d-tl-1"></circle>
-              <circle cx="18" cy="18" r="6" class="dot d-tl-2"></circle>
-              <circle cx="5" cy="5" r="5" class="dot d-tl-3"></circle>
-              <circle cx="68" cy="32" r="7" class="dot d-tr-1"></circle>
-              <circle cx="82" cy="18" r="6" class="dot d-tr-2"></circle>
-              <circle cx="95" cy="5" r="5" class="dot d-tr-3"></circle>
-              <circle cx="32" cy="68" r="7" class="dot d-bl-1"></circle>
-              <circle cx="18" cy="82" r="6" class="dot d-bl-2"></circle>
-              <circle cx="5" cy="95" r="5" class="dot d-bl-3"></circle>
-              <circle cx="68" cy="68" r="7" class="dot d-br-1"></circle>
-              <circle cx="82" cy="82" r="6" class="dot d-br-2"></circle>
-              <circle cx="95" cy="95" r="5" class="dot d-br-3"></circle>
-            </svg></span>
+        <!-- Official IIMB Logo + X suffix -->
+        <div class="brand-logo-modern-wrap">
+          <div class="logo-main-container">
+            <img src="https://iimbx.iimb.ac.in/wp-content/uploads/2026/04/IIMbx-new-logoo-scaled_11zon-2_11zon_11zon.webp" 
+                 alt="IIMBx Official Logo" class="iimbx-main-asset">
+          </div>
         </div>
         <span class="brand-tagline">Digital Learning Foundation</span>
       </div>
@@ -119,34 +235,7 @@
   </nav>
 
   <!-- ============================================================ -->
-  <!-- ANNOUNCEMENT BANNER -->
-  <!-- ============================================================ -->
-  <div class="announcement-bar" id="announcementBar">
-    <div class="announcement-inner">
-      <div class="announcement-track">
-        <span class="announcement-item">🎓 AI for Managers — Batch 4 Now Open</span>
-        <span class="announcement-sep">•</span>
-        <span class="announcement-item">🏥 PCHM Programme — 5th Batch: June 2025</span>
-        <span class="announcement-sep">•</span>
-        <span class="announcement-item">✈️ Airlines Management — Limited Seats Available</span>
-        <span class="announcement-sep">•</span>
-        <span class="announcement-item">📚 Faculty Development 2025 — Applications Open</span>
-        <span class="announcement-sep">•</span>
-        <span class="announcement-item">🎓 AI for Managers — Batch 4 Now Open</span>
-        <span class="announcement-sep">•</span>
-        <span class="announcement-item">🏥 PCHM Programme — 5th Batch: June 2025</span>
-        <span class="announcement-sep">•</span>
-        <span class="announcement-item">✈️ Airlines Management — Limited Seats Available</span>
-        <span class="announcement-sep">•</span>
-        <span class="announcement-item">📚 Faculty Development 2025 — Applications Open</span>
-        <span class="announcement-sep">•</span>
-      </div>
-    </div>
-    <button class="announcement-close" id="announcementClose" aria-label="Close">✕</button>
-  </div>
-
-  <!-- ============================================================ -->
-  <!-- HERO SECTION -->
+  <!-- HERO SECTION                                                  -->
   <!-- ============================================================ -->
   <section id="hero" class="hero">
     <div class="hero-bg">
@@ -160,15 +249,27 @@
         <span class="badge-dot"></span>
         IIM Bangalore's Digital Learning Initiative
       </div>
+
       <h1 class="hero-title">
         <span class="title-line" data-delay="0">World-Class</span>
-        <span class="title-line title-accent" data-delay="100">Education.</span>
-        <span class="title-line" data-delay="200">Anywhere.</span>
+        <span class="title-line" data-delay="100">Management Education.</span>
+        <!-- Rotating phrases — full poetic cycle including "Anywhere" -->
+        <span class="title-rotating-container" id="rotatingContainer">
+          <span class="rotating-item active" data-index="0">for everyone.</span>
+          <span class="rotating-item" data-index="1">without walls.</span>
+          <span class="rotating-item" data-index="2">for professionals.</span>
+          <span class="rotating-item" data-index="3">for Institutions.</span>
+          <span class="rotating-item" data-index="4">at internet scale.</span>
+          <span class="rotating-item" data-index="5">Anywhere in the world.</span>
+          <span class="rotating-item" data-index="6">for everyone.</span>
+        </span>
       </h1>
+
       <p class="hero-subtitle">
         Breaking barriers since 2014 — IIMBx delivers IIM Bangalore's prestigious management programmes to learners
         across 190+ countries through cutting-edge digital platforms.
       </p>
+
       <div class="hero-ctas">
         <a href="#programmes" class="btn-primary" id="exploreBtn">
           Explore Programmes
@@ -194,15 +295,15 @@
 
     <div class="hero-visual">
       <div class="hero-card-stack">
-        <a href="https://iimbx.iimb.ac.in/ai-for-managers/" class="floating-card card-1">
-          <div class="fc-icon">🎓</div>
+        <a href="https://iimbx.iimb.ac.in/ai-for-managers/" class="floating-card card-1" data-course="ai">
+          <div class="fc-icon">🤖</div>
           <div class="fc-text">
             <strong>AI for Managers</strong>
             <span>New Batch Open</span>
           </div>
           <div class="fc-badge live">Live</div>
         </a>
-        <a href="https://iimbx.iimb.ac.in/hospital-management-program/" class="floating-card card-2">
+        <a href="https://iimbx.iimb.ac.in/hospital-management-program/" class="floating-card card-2" data-course="healthcare">
           <div class="fc-icon">🏥</div>
           <div class="fc-text">
             <strong>Hospital Management</strong>
@@ -210,7 +311,7 @@
           </div>
           <div class="fc-badge ongoing">Ongoing</div>
         </a>
-        <a href="https://iimbx.iimb.ac.in/airlines-management-programme/" class="floating-card card-3">
+        <a href="https://iimbx.iimb.ac.in/airlines-management-programme/" class="floating-card card-3" data-course="airlines">
           <div class="fc-icon">✈️</div>
           <div class="fc-text">
             <strong>Airlines Management</strong>
@@ -223,7 +324,7 @@
   </section>
 
   <!-- ============================================================ -->
-  <!-- FEATURE BADGES SECTION -->
+  <!-- FEATURE BADGES SECTION                                        -->
   <!-- ============================================================ -->
   <section class="feature-badges-section" id="feature-badges">
     <div class="container">
@@ -275,7 +376,7 @@
   </section>
 
   <!-- ============================================================ -->
-  <!-- PLATFORMS BENTO SECTION -->
+  <!-- PLATFORMS BENTO SECTION                                       -->
   <!-- ============================================================ -->
   <section class="platforms-section" id="platforms">
     <div class="container">
@@ -330,7 +431,7 @@
   </section>
 
   <!-- ============================================================ -->
-  <!-- STATS SECTION -->
+  <!-- STATS SECTION                                                 -->
   <!-- ============================================================ -->
   <section class="stats-section" id="stats">
     <div class="container">
@@ -363,7 +464,7 @@
   </section>
 
   <!-- ============================================================ -->
-  <!-- ABOUT SECTION -->
+  <!-- ABOUT SECTION                                                 -->
   <!-- ============================================================ -->
   <section class="about-section" id="about">
     <div class="container">
@@ -396,7 +497,7 @@
               </div>
             </div>
           </div>
-          <a href="#" class="btn-outline">Learn More About Us →</a>
+          <a href="https://iimbx.iimb.ac.in/about/" class="btn-outline">Learn More About Us →</a>
         </div>
 
         <div class="about-visual reveal">
@@ -428,7 +529,7 @@
   </section>
 
   <!-- ============================================================ -->
-  <!-- PROGRAMMES SECTION -->
+  <!-- PROGRAMMES SECTION                                            -->
   <!-- ============================================================ -->
   <section class="programmes-section" id="programmes">
     <div class="container">
@@ -446,6 +547,7 @@
 
       <div class="programmes-grid" id="programmesGrid">
 
+        <!-- Hospital Management -->
         <div class="prog-card reveal" data-category="certificate">
           <div class="official-card-seal">
             <img src="https://mma.prnewswire.com/media/1594951/IIM_Bangalore_Logo.jpg?p=publish" alt="IIMB Seal">
@@ -483,7 +585,7 @@
               </span>
             </div>
           </div>
-          <a href="https://iimbx.iimb.ac.in/hospital-management-program/" class="prog-card-link">
+          <a href="https://iimbx.iimb.ac.in/hospital-management-program/" class="prog-card-link" data-course="healthcare">
             Explore Programme
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M5 12h14M12 5l7 7-7 7" />
@@ -491,6 +593,7 @@
           </a>
         </div>
 
+        <!-- AI for Managers — FEATURED (ribbon fixed) -->
         <div class="prog-card reveal featured" data-category="certificate">
           <div class="official-card-seal">
             <img src="https://mma.prnewswire.com/media/1594951/IIM_Bangalore_Logo.jpg?p=publish" alt="IIMB Seal">
@@ -529,7 +632,7 @@
               </span>
             </div>
           </div>
-          <a href="https://iimbx.iimb.ac.in/ai-for-managers/" class="prog-card-link">
+          <a href="https://iimbx.iimb.ac.in/ai-for-managers/" class="prog-card-link" data-course="ai">
             Explore Programme
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M5 12h14M12 5l7 7-7 7" />
@@ -537,6 +640,7 @@
           </a>
         </div>
 
+        <!-- Airlines Management -->
         <div class="prog-card reveal" data-category="certificate">
           <div class="official-card-seal">
             <img src="https://mma.prnewswire.com/media/1594951/IIM_Bangalore_Logo.jpg?p=publish" alt="IIMB Seal">
@@ -574,7 +678,7 @@
               </span>
             </div>
           </div>
-          <a href="https://iimbx.iimb.ac.in/airlines-management-programme/" class="prog-card-link">
+          <a href="https://iimbx.iimb.ac.in/airlines-management-programme/" class="prog-card-link" data-course="airlines">
             Explore Programme
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M5 12h14M12 5l7 7-7 7" />
@@ -582,6 +686,7 @@
           </a>
         </div>
 
+        <!-- Faculty Development -->
         <div class="prog-card reveal" data-category="certificate">
           <div class="official-card-seal">
             <img src="https://mma.prnewswire.com/media/1594951/IIM_Bangalore_Logo.jpg?p=publish" alt="IIMB Seal">
@@ -619,7 +724,7 @@
               </span>
             </div>
           </div>
-          <a href="https://iimbx.iimb.ac.in/faculty-development-program/" class="prog-card-link">
+          <a href="https://iimbx.iimb.ac.in/faculty-development-program/" class="prog-card-link" data-course="faculty">
             Explore Programme
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M5 12h14M12 5l7 7-7 7" />
@@ -627,6 +732,7 @@
           </a>
         </div>
 
+        <!-- FinTech -->
         <div class="prog-card reveal" data-category="certificate">
           <div class="official-card-seal">
             <img src="https://mma.prnewswire.com/media/1594951/IIM_Bangalore_Logo.jpg?p=publish" alt="IIMB Seal">
@@ -664,7 +770,7 @@
               </span>
             </div>
           </div>
-          <a href="https://iimbx.iimb.ac.in/fintech/" class="prog-card-link">
+          <a href="https://iimbx.iimb.ac.in/fintech/" class="prog-card-link" data-course="fintech">
             Explore Programme
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M5 12h14M12 5l7 7-7 7" />
@@ -672,6 +778,7 @@
           </a>
         </div>
 
+        <!-- BBA DBE -->
         <div class="prog-card reveal" data-category="degree">
           <div class="official-card-seal">
             <img src="https://mma.prnewswire.com/media/1594951/IIM_Bangalore_Logo.jpg?p=publish" alt="IIMB Seal">
@@ -709,7 +816,7 @@
               </span>
             </div>
           </div>
-          <a href="https://dbe.iimb.ac.in/" class="prog-card-link">
+          <a href="https://dbe.iimb.ac.in/" class="prog-card-link" data-course="default">
             Explore Programme
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M5 12h14M12 5l7 7-7 7" />
@@ -725,16 +832,14 @@
     </div>
   </section>
 
-  <!-- Section removed: Transitioned to Platforms Bento Grid above for cleaner UX -->
-
   <!-- ============================================================ -->
-  <!-- TESTIMONIALS SECTION -->
+  <!-- TESTIMONIALS SECTION                                          -->
   <!-- ============================================================ -->
   <section class="testimonials-section" id="testimonials">
     <div class="container">
       <div class="section-header reveal">
         <div class="section-tag">Success Stories</div>
-        <h2 class="section-title">Learners Who <span class="text-accent">Transformed</span></h2>
+        <h2 class="section-title">Learners Who <span style="color:var(--iimb-gold)">Transformed</span></h2>
       </div>
 
       <div class="testimonials-carousel" id="testimonialsCarousel">
@@ -803,7 +908,7 @@
   </section>
 
   <!-- ============================================================ -->
-  <!-- WHAT'S NEW SECTION -->
+  <!-- WHAT'S NEW SECTION                                            -->
   <!-- ============================================================ -->
   <section class="news-section" id="whats-new">
     <div class="container">
@@ -870,7 +975,7 @@
   </section>
 
   <!-- ============================================================ -->
-  <!-- CTA BANNER -->
+  <!-- CTA BANNER                                                    -->
   <!-- ============================================================ -->
   <section class="cta-section" id="cta">
     <div class="cta-bg">
@@ -892,7 +997,7 @@
   </section>
 
   <!-- ============================================================ -->
-  <!-- FOOTER -->
+  <!-- FOOTER                                                        -->
   <!-- ============================================================ -->
   <footer class="footer" id="footer">
     <div class="footer-top">
@@ -901,21 +1006,8 @@
 
           <div class="footer-brand-col">
             <div class="footer-logo">
-              <span class="logo-iimb">iimb</span><span class="logo-x"><svg class="dotted-x pop" viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="8" class="dot d-center"></circle>
-                  <circle cx="32" cy="32" r="7" class="dot d-tl-1"></circle>
-                  <circle cx="18" cy="18" r="6" class="dot d-tl-2"></circle>
-                  <circle cx="5" cy="5" r="5" class="dot d-tl-3"></circle>
-                  <circle cx="68" cy="32" r="7" class="dot d-tr-1"></circle>
-                  <circle cx="82" cy="18" r="6" class="dot d-tr-2"></circle>
-                  <circle cx="95" cy="5" r="5" class="dot d-tr-3"></circle>
-                  <circle cx="32" cy="68" r="7" class="dot d-bl-1"></circle>
-                  <circle cx="18" cy="82" r="6" class="dot d-bl-2"></circle>
-                  <circle cx="5" cy="95" r="5" class="dot d-bl-3"></circle>
-                  <circle cx="68" cy="68" r="7" class="dot d-br-1"></circle>
-                  <circle cx="82" cy="82" r="6" class="dot d-br-2"></circle>
-                  <circle cx="95" cy="95" r="5" class="dot d-br-3"></circle>
-                </svg></span>
+              <img src="https://iimbx.iimb.ac.in/wp-content/uploads/2026/04/IIMbx-new-logoo-scaled_11zon-2_11zon_11zon.webp" 
+                   alt="IIMBx Logo" class="footer-iimbx-asset">
             </div>
             <p class="footer-tagline">Digital Learning Foundation<br />IIM Bangalore</p>
             <p class="footer-desc">Democratizing world-class management education since 2014. Reach us at Bangalore,
