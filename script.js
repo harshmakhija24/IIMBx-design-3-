@@ -592,20 +592,69 @@
   // ── INIT ──
   initRotatingText();
 
-  // Handle course transitions (preserved from previous turn)
-  document.querySelectorAll('.prog-card-link').forEach(link => {
+  // ══════════════════════════════════════════════════════════════
+  // ── REDIRECT & NAVIGATION ANIMATIONS ──────────────────────────
+  // ══════════════════════════════════════════════════════════════
+
+  // 1. Course Redirection (Overlay Animation)
+  // Triggers for program cards and hero floating cards
+  const courseLinks = document.querySelectorAll('.prog-card-link, .floating-card');
+  courseLinks.forEach(link => {
     link.addEventListener('click', function(e) {
+      const url = this.getAttribute('href');
+      if (!url || url.startsWith('#')) return;
+
       e.preventDefault();
       const course = this.dataset.course || 'default';
-      const url = this.getAttribute('href');
-      // Show loader overlay animation before opening
       const overlay = document.getElementById('courseTransitionOverlay');
+      
       if (overlay) {
+        // Set course-specific state for icon/animation
+        overlay.setAttribute('data-course', course);
         overlay.classList.add('active');
+        
         setTimeout(() => {
           window.open(url, '_blank');
+          // Hide overlay after a snappier delay
           setTimeout(() => overlay.classList.remove('active'), 500);
-        }, 1200);
+        }, 800); // Reduced from 1400ms for faster feel
+      } else {
+        window.open(url, '_blank');
+      }
+    });
+  });
+
+  // 2. Internal Navigation (Swift Wipe Animation)
+  // Triggers for all anchor links pointing to IDs on the same page
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      
+      const targetEl = document.querySelector(targetId);
+      if (!targetEl) return;
+
+      e.preventDefault();
+      const swift = document.getElementById('swiftTransition');
+      
+      if (swift) {
+        swift.classList.add('active');
+        
+        // Wait for wipe to cover the screen (halfway through animation)
+        setTimeout(() => {
+          targetEl.scrollIntoView({ behavior: 'auto' }); // 'auto' because wipe handles the 'smoothness' feel
+          
+          // Sync with navbar active states if needed
+          document.querySelectorAll('.nav-link').forEach(nl => nl.classList.remove('active'));
+          if (this.classList.contains('nav-link')) this.classList.add('active');
+        }, 500);
+
+        // Remove class after animation finishes
+        setTimeout(() => {
+          swift.classList.remove('active');
+        }, 1000);
+      } else {
+        targetEl.scrollIntoView({ behavior: 'smooth' });
       }
     });
   });
